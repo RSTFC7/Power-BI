@@ -1,0 +1,27 @@
+table 'TOP N'
+	lineageTag: 9195cdb3-5fd5-47cc-82b5-5b3eda738b4f
+
+	measure 'Select top N' = SELECTEDVALUE('TOP N'[Select N])
+		formatString: 0
+		lineageTag: d39049ec-af7c-4bc2-91b3-7e81ef9f0c03
+
+	column 'Select N'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd26e0cf-7c5b-4640-bd64-87cd1c8f37b0
+		summarizeBy: sum
+		sourceColumn: Select N
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TOP N-9837231f-a543-4d56-bc6f-d38623ff5505' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlWK1YlWMjQAU0YQytQAKgikYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Select N" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Select N", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

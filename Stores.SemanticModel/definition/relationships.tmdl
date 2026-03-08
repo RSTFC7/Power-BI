@@ -1,0 +1,16 @@
+relationship 0ae6748d-4134-4abf-a4d9-c90aea839d11
+	fromColumn: Sales.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship 4b7f52c3-273c-4f04-98cb-ec87f63356f8
+	fromColumn: Sales.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship f730d580-0031-44cd-8b67-b514dfd0bd9d
+	fromColumn: Sales.'Order ID'
+	toColumn: Orders.'Order ID'
+
+relationship 764893b4-14cd-4c9c-b23b-82f23e26f374
+	fromColumn: Sales.'Order Date'
+	toColumn: Calendar.Date
+

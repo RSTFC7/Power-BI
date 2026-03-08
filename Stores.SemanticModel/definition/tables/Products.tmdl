@@ -1,0 +1,54 @@
+table Products
+	lineageTag: e9176ffa-f2c7-4695-8304-7a620099fa24
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 522d6bce-4164-400b-afb9-5a3ddddba30f
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: a43b80fd-5d6f-4bb6-b126-58390980f7f8
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 68d0a616-2da2-4cf0-be43-d37c1cd40560
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 1563c736-479e-48c3-a94d-b792827206fe
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products-930eb606-eb51-46cd-8bd2-306fb0b3270c = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Stores Data\Store Data.xls"), null, true),
+				    Orders1 = Source{[Name="Orders"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders1, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Row ID", "Customer ID", "Customer Name", "Segment", "Country", "City", "State", "Postal Code", "Region"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Columns",{"Product ID", "Category", "Sub-Category", "Product Name"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each true),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Product ID"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

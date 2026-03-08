@@ -1,0 +1,72 @@
+table Calendar
+	lineageTag: dbf7da81-cb61-4df8-8569-6e240e2aef90
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 5476b9c1-54db-41e6-bf95-abbffffb3b35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR([Date])
+		formatString: 0
+		lineageTag: 98843567-80c7-4815-88bc-58463fb51d59
+		summarizeBy: none
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH([Date])
+		formatString: 0
+		lineageTag: b2bec154-8ac5-4f68-a73d-f1a972d75b62
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT([DATE],"mmm")
+		lineageTag: dc16d0a9-f649-4f01-b27a-a2ef23518fb4
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = format([date],"dd")
+		lineageTag: 139245c7-5ef1-4c7e-97f4-c2da2eb329d6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = FORMAT([DATE],"\QQ")
+		lineageTag: cbff156c-21e1-412d-aa12-8daac4cf1612
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number' = FORMAT(WEEKNUM('Calendar'[Date],1),"")
+		lineageTag: 3e644a28-8717-48ad-a705-5215ff20785f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = FORMAT('Calendar'[Date],"ddd")
+		dataType: string
+		lineageTag: 8d5c374a-c330-4375-8e72-e95360d90139
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar-4943ed67-543d-4262-af66-bef90d3790d9 = calculated
+		mode: import
+		source = CALENDAR(DATE(2011,01,01),DATE(2014,12,31))
+
+	annotation PBI_Id = b5f0f0936e474465b0ad928d05d19c4b
+

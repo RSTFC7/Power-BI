@@ -1,0 +1,545 @@
+table Sales
+	lineageTag: f3944d84-64b6-4604-adfd-db7a4ba95591
+
+	measure 'Total Sales' = SUM(Sales[Sales])
+		formatString: #,0.0
+		lineageTag: 39e85ed4-1471-4d7e-87aa-08b6433304a8
+
+		changedProperty = FormatString
+
+	measure 'Max Sales' =
+			MAXX(
+			    VALUES('Calendar'[Date]),
+			    CALCULATE(SUM(Sales[Sales])))
+		formatString: 0
+		lineageTag: 485dbede-5460-4e33-85ef-011868220330
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Profit' = sum(Sales[Profit])
+		formatString: 0
+		lineageTag: a0fda25e-0ef3-40ad-90b3-8117047c7b33
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Max Profit' =
+			MAXX(
+			    VALUES('Calendar'[Date]),
+			    [Total Profit])
+		lineageTag: f93f5a87-a84b-4324-990d-8383f53089e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Quantity' = sum (Sales[Quantity])
+		formatString: 0
+		lineageTag: 50d7e232-fc2b-4416-b76e-69c4b8f9f624
+
+	measure 'Prev Year Sales' = CALCULATE([Total Sales],PARALLELPERIOD('Calendar'[Date],-12,MONTH))
+		formatString: #,0
+		lineageTag: 2b17ecfb-d2cd-4529-8ad2-81097f1e22c1
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'YoY Sales %' = DIVIDE(([Total Sales]-[Prev Year Sales]),[Prev Year Sales])
+		formatString: 0%;-0%;0%
+		lineageTag: f12834e6-7f46-4a58-b8a8-89b02c725e4f
+
+		changedProperty = FormatString
+
+	measure 'Prev Qtr Sales' = ```
+			
+			CALCULATE([Total Sales],PREVIOUSQUARTER('Calendar'[Date]))
+			
+			```
+		formatString: #,0
+		lineageTag: 65b5a03d-700d-46e6-855a-a364fb3bb308
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QoQ Sales %' = Divide ([Total Sales]-[Prev Qtr Sales],[Prev Qtr Sales])
+		formatString: 0%;-0%;0%
+		lineageTag: 97ffd305-d25e-4b13-9484-c97253413d7e
+
+		changedProperty = FormatString
+
+	measure 'Prev Month Sales' = CALCULATE([Total Sales],PREVIOUSMONTH('Calendar'[Date]))
+		formatString: #,0
+		lineageTag: ff01de51-7c73-4ce2-a48e-182d75c552b2
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MoM Sales %' = DIVIDE (([Total Sales]-[Prev Month Sales]),[Prev Month Sales])
+		formatString: 0%;-0%;0%
+		lineageTag: 3f857648-a2e0-4b91-89f0-eb46a6b4a41e
+
+		changedProperty = FormatString
+
+	measure YTD = CALCULATE([Total Sales],DATESYTD('Calendar'[Date]))
+		formatString: 0
+		lineageTag: 48ac68cd-8eb9-4de8-8807-8459c29fdf56
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure QTD = CALCULATE([Total Sales], DATESQTD('Calendar'[Date]))
+		formatString: 0
+		lineageTag: f35d1f96-0ead-498f-b2cd-74f02a221cfc
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MTD = CALCULATE([Total Sales], DATESMTD('Calendar'[Date]))
+		formatString: 0
+		lineageTag: b0ae5e60-893c-4fa4-9eca-faa862a37120
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales running total in Date' =
+			
+			CALCULATE(
+				[Total Sales],
+				FILTER(
+					ALLSELECTED('Calendar'[Date]),
+					ISONORAFTER('Calendar'[Date], MAX('Calendar'[Date]), DESC)
+				)
+			)
+		formatString: #,0
+		lineageTag: afc814ab-120a-4bdb-80dc-82ab8370d971
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Quantity running total in Year' =
+			
+			CALCULATE(
+				[Total Quantity],
+				FILTER(
+					ALLSELECTED('Calendar'[Year]),
+					ISONORAFTER('Calendar'[Year], MAX('Calendar'[Year]), DESC)
+				)
+			)
+		formatString: 0
+		lineageTag: 3a5082ca-438b-4b0e-b1a2-627ecff66f93
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "RunningTotal"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Prev Qtr Qty' = CALCULATE([Total Quantity],PREVIOUSQUARTER('Calendar'[Date]))
+		formatString: 0
+		lineageTag: b5a23789-8381-43e5-bc89-5cd674c85557
+
+	measure 'QoQ Qty %' = DIVIDE(([Total Quantity]-[Prev Qtr Qty]),[Prev Qtr Qty])
+		formatString: 0%;-0%;0%
+		lineageTag: 03199ce5-7c82-443e-a7e3-2cb14ba4c26c
+
+		changedProperty = FormatString
+
+	measure 'Dyn Color' = ```
+			if ( 
+			    [Total Profit]>=0,"#4EA449", "#D64550")
+			```
+		lineageTag: 45943ed7-130d-45d2-a335-42e6e053ac62
+
+	measure 'Dyn YoY Clr' =
+			if (
+			    [YoY Sales %]>0,
+			    "#19c246",
+			    if([YoY Sales %]=0,
+			            "Grey",
+			            "Red"))
+		lineageTag: 0e706c89-7083-4fef-84af-4d30473f4a4c
+
+	measure 'Dyn Sales Clr' = ```
+			if ( [Total Sales]>=0,"#4EA449", "#a32f47")
+			     
+			```
+		lineageTag: a5e3ea76-72bf-400d-8683-b1b006cd64c4
+
+	measure 'Dyn YoY% Clr' = ```
+			if ( [YoY Sales %]>=0,"#1ec773", "#a32f47")
+			     
+			```
+		lineageTag: 55203cf2-4549-42b0-ac92-31e82c7e137b
+
+	measure '%Sales Top 10 Cust' = ```
+			
+			DIVIDE([Top 10 Cust],[TOTAL SALES NEW])
+			    
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 27035dd6-da37-4357-9dee-2e990d42b5f2
+
+		changedProperty = FormatString
+
+	measure 'Sales by Top 10 Cust' = ```
+			
+			    CALCULATE( 
+			        [Total Sales], 
+			        TOPN(10,Customers,[Total Sales],DESC,Customers[Customer ID]))
+			```
+		formatString: 0
+		lineageTag: 18afa49c-47f7-4048-a5e2-f1b599c2824e
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TOTAL SALES NEW' = ```
+			CALCULATE( 
+			    [Total Sales], 
+			    REMOVEFILTERS(Customers) 
+			    
+			    
+			)
+			```
+		formatString: 0
+		lineageTag: 89294014-8d04-4638-97e7-b349bf043903
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure PrevSalesNew = ```
+			
+			 CALCULATE([Total Sales],SAMEPERIODLASTYEAR('Calendar'[Date]))
+			```
+		lineageTag: 96117d63-9599-4c55-95f3-8b116fe15d11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Sales' = ```
+			CALCULATE( 
+			[Total Sales],   
+			        SAMEPERIODLASTYEAR('Calendar'[Date]))
+			```
+		formatString: 0.0
+		lineageTag: b6fc26a5-9d26-4bec-ba0e-7a3cde2accf6
+
+		changedProperty = FormatString
+
+	measure 'Top 10 Cust' = ```
+			CALCULATE( 
+			                    [Total Sales], 
+			                        FILTER(VALUES(Customers[Customer Name]), 
+			                            if (RANKX(all(Customers[Customer Name]),
+			                                    [Total Sales], ,desc)<=10, [Total Sales],BLANK())))
+			```
+		formatString: 0
+		lineageTag: 643ae00a-fa53-420e-b259-8200b5acf120
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Sales Top N Cust' = ```
+			CALCULATE( 
+			                    [Total Sales], 
+			                        FILTER(VALUES(Customers[Customer Name]), 
+			                            if (RANKX(all(Customers[Customer Name]),
+			                                    [Total Sales], ,desc)<=[Select top N], [Total Sales],BLANK())))
+			```
+		formatString: 0
+		lineageTag: 1dd4c596-b856-4dfa-b8f3-43886ff973f2
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '%Sales Top N Cust' =
+			
+			DIVIDE([Sales Top N Cust],[TOTAL SALES NEW])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 95bfd96e-7a78-40e3-ac3e-66e222ae9952
+
+		changedProperty = FormatString
+
+	measure 'Total Sales1' = SUM(Sales[Sales])
+		formatString: 0
+		lineageTag: e7d64f8a-7b47-46d6-ac85-136b8e959d9a
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure PrevYrQty = CALCULATE([Total Quantity],PARALLELPERIOD('Calendar'[Date],-12,MONTH))
+		formatString: 0
+		lineageTag: 7a8cfa93-00c3-4e6e-a17d-285374a59e31
+
+	measure 'YoY Qty %' = Divide(([Total Quantity]-[PrevYrQty]),[PrevYrQty])
+		formatString: 0%;-0%;0%
+		lineageTag: 5494f25e-a472-4db3-a4a3-c7dea9128e4f
+
+		changedProperty = FormatString
+
+	measure PrevMonQty = CALCULATE([Total Quantity],PARALLELPERIOD('Calendar'[Date],-1,MONTH))
+		formatString: 0
+		lineageTag: 15888802-3787-432e-98a0-d8190d9f8fed
+
+	measure 'MoM Qty %' = DIVIDE(([Total Quantity]-[PrevMonQty]),[PrevMonQty])
+		formatString: 0%;-0%;0%
+		lineageTag: 8517b3be-9516-4522-baaa-e98a54b39cd7
+
+		changedProperty = FormatString
+
+	measure 'Quantity by Top N Cust' = ```
+			CALCULATE( 
+			                    [Total Quantity], 
+			                        FILTER(VALUES(Customers[Customer Name]), 
+			                            if (RANKX(all(Customers[Customer Name]),
+			                                    [Total Quantity], ,desc)<=abs([Select top N]), [Total Quantity],BLANK())))
+			```
+		formatString: 0
+		lineageTag: d1152830-59a7-4a98-b283-3699e9075899
+
+	measure TotalQtyNew = CALCULATE([Total Quantity], REMOVEFILTERS(Customers))
+		lineageTag: dab57ee1-282c-44f9-91a7-697e8d4a1818
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalQty% = [TotalQtyNew]/[Total Quantity]
+		formatString: 0%;-0%;0%
+		lineageTag: 3b3775b1-e20a-48d2-8b69-9e7cbf9ff54c
+
+		changedProperty = FormatString
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 60520f2d-0c93-47cf-b682-df070dc3338a
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c39c40d-c6af-41d5-b48c-e2bbed637a9a
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6c600d6f-e92c-43c7-8787-6de9bd19101f
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 4ca80775-a3aa-450e-83c0-6c97a63ee7d2
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 6998da58-d684-4581-ac33-1e4d84b3346c
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: b5a7e016-c398-489f-8b3f-0f0f99b92541
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 9c359b12-bc5d-4a69-a2d7-f8bebd35a05c
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: dfc9f05a-4655-4664-96f5-9d3dcae51d4b
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: cabefb61-5b5f-4ec7-a62e-96463b7e7844
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 88adb925-fd05-40b7-a791-e56fcb1c94b1
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34d00ce4-1022-4e71-9df4-e05f0f2384d1
+		summarizeBy: count
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c46e553e-6472-4a58-91a6-a3c6f75cbb93
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: d4c898ed-f6c3-4475-9387-b42422a38831
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 4e4e9272-507e-4d18-a2ce-05141628e359
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 7510b1c2-8ec9-49ef-9231-5f3d867ffa7b
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: ad6e356b-cfc0-4359-890f-adf147cd7357
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		formatString: 0
+		lineageTag: 6ea5f5bf-c875-4ded-8d61-36f4ebc5fa61
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b92d249-1dd7-4412-a2e7-3de03f4cebe8
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: c0e176a0-b692-4bb7-a262-6c3533f5dda7
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		formatString: 0
+		lineageTag: 3f3b1084-5cf1-41a5-9348-e4740fb4509d
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Time Per Shipment' = 1.0* ([Ship Date]-[Order Date])
+		formatString: 0
+		lineageTag: ac5a766c-e914-4331-a61f-ef65db59628b
+		summarizeBy: none
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column PrevYRSales
+		type: calculated
+		lineageTag: 789e30b5-5f33-4f78-9c0a-e2681b171dbe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales-483d2cf5-4ea5-4ca4-a546-a8570867b7ba = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Stores Data\Store Data.xls"), null, true),
+				    Orders1 = Source{[Name="Orders"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders1, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Row ID"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

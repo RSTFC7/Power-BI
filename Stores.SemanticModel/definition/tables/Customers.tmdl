@@ -1,0 +1,62 @@
+table Customers
+	lineageTag: 318b4ec4-b1f4-4517-9340-5f8d60332e83
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: da8d8588-3a0b-4cac-afae-e8c72cdbd525
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: e9e49d21-051b-4fff-b8cf-822bd13aef4a
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 3fb0daa3-236a-48ca-a83e-6df37ce48e6c
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: ddb6e493-4228-4425-8d8a-5c183c9f7bda
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 6ac12241-5747-44ac-820f-274a55634613
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers-a2ad97f0-84a8-4958-9fa6-4beb04c04dd4 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Stores Data\Store Data.xls"), null, true),
+				    Orders1 = Source{[Name="Orders"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders1, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Row ID", "Customer ID", "Customer Name", "Segment", "Country", "City", "State", "Postal Code", "Region"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Other Columns",{"Row ID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Customer ID"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Removed Duplicates",{"City", "Country", "Postal Code"})
+				in
+				    #"Removed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

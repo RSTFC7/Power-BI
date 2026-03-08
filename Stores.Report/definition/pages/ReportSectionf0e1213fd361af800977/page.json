@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectionf0e1213fd361af800977",
+  "displayName": "Dashboard",
+  "displayOption": "FitToWidth",
+  "height": 900,
+  "width": 1280,
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EBBBD9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "65D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "36f5933b8242956c5ef7",
+      "target": "8896cba09bae08c00ea4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "caeab6b647a46f533006",
+      "target": "8896cba09bae08c00ea4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ef53470b13385f97e138",
+      "target": "8896cba09bae08c00ea4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36f5933b8242956c5ef7",
+      "target": "2e7a84ad697c65efd907",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ef53470b13385f97e138",
+      "target": "2e7a84ad697c65efd907",
+      "type": "NoFilter"
+    },
+    {
+      "source": "caeab6b647a46f533006",
+      "target": "2e7a84ad697c65efd907",
+      "type": "NoFilter"
+    }
+  ]
+}

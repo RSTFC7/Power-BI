@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectione474ea075dd9488acbca",
+  "displayName": "Sales by Region",
+  "displayOption": "FitToWidth",
+  "height": 700,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'slide.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "slide9347724013825052.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "1D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": -0.2
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "1a338adcd576dbe59129",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "71a832dbd86a5842c21c",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "56930cc70b7196c709da",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6974caef317ec12b3825",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bcee95503a19c60ae902",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    },
+    {
+      "source": "47c96fde2a8a73d85260",
+      "target": "8dc5b8011769bad0ad67",
+      "type": "NoFilter"
+    }
+  ]
+}
